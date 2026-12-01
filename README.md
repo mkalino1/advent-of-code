@@ -1,15 +1,33 @@
-# My Advent of Code 2024 solutions
+# My Advent of Code Solutions
 
-The goal of this challenge is to practice problem solving, typescript/javascript language skills and have fun comparing my solutions with friends :)
+This repository contains my Advent of Code solutions from several years. The goal of the challenge is to practice problem solving, improve programming skills, and compare solutions with friends.
 
-## Running
+| Year | Language |
+| --- | --- |
+| 2024 | TypeScript |
+| 2025 | TypeScript |
+| 2026 | Python |
 
-To be able to run the solution you need `npm` installed (version 5.2.0 or above).
+## How to run it
 
-Typescript interpreter `tsx` can be executed with `npx` — a tool bundled with npm to run npm packages without installing them.
+Each puzzle requires your personal Advent of Code input. Log in to Advent of Code and save the input for the selected day as `input.txt` file in the corresponding day folder.
 
-The project has zero dependencies to install. In your command-line, simply pass in a typescript file you'd like to run.
+### Running TypeScript solutions
 
+Install Node.js 22.18 or newer to be able to run the TypeScript solutions directly. Then run from the repository root:
+
+```powershell
+cd 2024
+node day01/part1.ts
+node day01/part2.ts
 ```
-npx tsx ./day-01/puzzle1.ts
+
+### Running Python solutions
+
+Install Python 3 and run from the repository root:
+
+```powershell
+cd 2026
+py -m day01.part1
+py -m day01.part2
 ```
