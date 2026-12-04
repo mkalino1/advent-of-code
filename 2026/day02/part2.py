@@ -18,7 +18,6 @@ def countDistance(text):
         total += index_to - index_from
     return total
 
-
 # Each not unique letter will simply add 6 to total score
 unique_letters = set(input)
 precomputed = (len(input) - len(unique_letters)) * 6

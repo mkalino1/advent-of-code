@@ -1,6 +1,6 @@
 # My Advent of Code Solutions
 
-This repository contains my Advent of Code solutions from several years. The goal of the challenge is to practice problem solving, improve programming skills, and compare solutions with friends.
+This repository contains my Advent of Code solutions from several years. The goal of the challenge is to practice problem solving, improve programming skills, and have fun comparing solutions with friends.
 
 | Year | Language |
 | --- | --- |
@@ -14,7 +14,7 @@ Each puzzle requires your personal Advent of Code input. Log in to Advent of Cod
 
 ### Running TypeScript solutions
 
-Install Node.js 22.18 or newer to be able to run the TypeScript solutions directly. Then run from the repository root:
+Install Node.js 22.18.0 or newer to be able to run the TypeScript solutions directly. Then run from the repository root:
 
 ```powershell
 cd 2024
