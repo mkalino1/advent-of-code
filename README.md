@@ -1,12 +1,14 @@
 # My Advent of Code Solutions
 
-This repository contains my Advent of Code solutions from several years. The goal of the challenge is to practice problem solving, improve programming skills, and have fun comparing solutions with friends.
+This repository contains my Advent of Code solutions from several years. Advent of Code is an annual series of daily programming puzzles throughout December. Each puzzle has two parts, and solving them earns stars. The goal of the challenge is to practice problem solving, develop algorithmic thinking, improve programming skills, and have fun comparing solutions with friends.
 
-| Year | Language |
-| --- | --- |
-| 2024 | TypeScript |
-| 2025 | TypeScript |
-| 2026 | Python |
+Solutions are organized by year and day, with the language used listed below.
+
+| Year | Language | Stars earned |
+| --- | --- | --- |
+| 2026 | Python | 22/24 |
+| 2025 | TypeScript | 24/24 |
+| 2024 | TypeScript | 50/50 |
 
 ## How to run it
 

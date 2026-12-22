@@ -19,7 +19,7 @@ TRACE_TO_OPENINGS = {
     'J': ('o', 'c', 'c', 'o')
 }
 OPENINGS_TO_TRACE = {v: k for k, v in TRACE_TO_OPENINGS.items()}
-TILE_TO_COST = {
+TRACE_TO_COST = {
     '|': 2,
     '-': 3,
     'F': 5,
@@ -28,14 +28,7 @@ TILE_TO_COST = {
     'J': 13
 }
 
-def weighted_cost(y, x, trace):
-    factor = 1 + (y - 1) + (x - 1) * 1000
-    return TILE_TO_COST[trace] * factor
-
-total_cost = 0
-
-def settle_trace(y, x):
-    global total_cost
+def infer_missing_trace(y, x):
     openings = []
     for dir_index, (dy, dx) in enumerate(DIRS):
         opposite_direction = (dir_index + 2) % 4
@@ -48,31 +41,31 @@ def settle_trace(y, x):
             openings.append(TRACE_TO_OPENINGS[neighbour][opposite_direction])
 
     if openings.count('c') == 2:
-        openings = ['o' if el == '?' else el for el in openings]
+        openings = ['o' if side == '?' else side for side in openings]
     elif openings.count('o') == 2:
-        openings = ['c' if el == '?' else el for el in openings]
+        openings = ['c' if side == '?' else side for side in openings]
     else:
         return False
 
     grid[y][x] = OPENINGS_TO_TRACE[tuple(openings)]
-    total_cost += weighted_cost(y, x, grid[y][x])
     return True
 
-# Seed the candidate queue with the four corners
+# Seed the candidate queue with the four corners and neighbors of every non-empty interior cell
 queue = deque([(1, 1), (1, width - 2), (height - 2, 1), (height - 2, width - 2)])
 for y, line in enumerate(grid):
     for x, char in enumerate(line):
-        # Add neighbors of every non-empty interior cell as candidates
         if char != '.' and y not in (0, height - 1) and x not in (0, width - 1):
-            if char != '#':
-                total_cost += weighted_cost(y, x, char)
             queue.extend([(y + dy, x + dx) for dy, dx in DIRS])
 
-# Process candidates until no more tiles can be inferred
+# Process candidates until no more traces can be inferred
 while queue:
     y, x = queue.popleft()
-    if grid[y][x] != '.' or not settle_trace(y, x):
+    if grid[y][x] != '.' or not infer_missing_trace(y, x):
         continue
     queue.extend([(y + dy, x + dx) for dy, dx in DIRS])
 
-print(total_cost)
+print(sum(
+    TRACE_TO_COST[c] * (y + (x - 1) * 1000)
+    for y, line in enumerate(grid)
+    for x, c in enumerate(line) if c in TRACE_TO_COST
+))
