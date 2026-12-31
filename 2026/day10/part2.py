@@ -1,6 +1,6 @@
 from collections import deque
 from heapq import heappop, heappush
-from common import input_as_regions
+from common import input_as_blocks
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))
 
@@ -37,7 +37,7 @@ def precompute_region(grid):
     return grid, starts, distances_from_shelter
 
 # Precomputed regions: (grid, initial robot positions, saved distance from shelter)
-regions = [precompute_region(region) for region in input_as_regions(__file__)]
+regions = [precompute_region(region) for region in input_as_blocks(__file__)]
 
 def is_solved(grid, positions):
     return all(grid[y][x] == 'S' for y, x in positions)

@@ -6,7 +6,7 @@ Solutions are organized by year and day, with the language used listed below.
 
 | Year | Language | Stars earned |
 | --- | --- | --- |
-| 2026 | Python | 22/24 |
+| 2026 | Python | 24/24 |
 | 2025 | TypeScript | 24/24 |
 | 2024 | TypeScript | 50/50 |
 

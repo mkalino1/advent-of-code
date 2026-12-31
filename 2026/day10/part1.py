@@ -1,7 +1,7 @@
-from common import input_as_regions
+from common import input_as_blocks
 from collections import deque
 
-regions = input_as_regions(__file__)
+regions = input_as_blocks(__file__)
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))
 
